@@ -28,7 +28,7 @@ jobs:
       - &mise
         uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
-          version: 2026.10.20
+          version: 2026.11.14
       - &maven_cache
         uses: ./.github/actions/maven-cache
         with:
@@ -267,7 +267,7 @@ jobs:
       - *checkout
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
-          version: 2026.10.20
+          version: 2026.11.14
           cache_save: false
       - uses: SonarSource/ci-github-actions/promote@v2
         with:
