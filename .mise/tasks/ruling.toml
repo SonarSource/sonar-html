@@ -1,0 +1,17 @@
+["doctor:test:ruling"]
+extends = "doctor-check"
+vars = { check = "{{ vars.tools_ready }}; git --version >/dev/null 2>&1 || { echo \"Git is missing.\" >&2; fail=1; }; {{ vars.ruling_sources_ready }}; {{ vars.repox_token_set }}; {{ vars.github_token_set }}; {{ vars.plugin_installed }}", cache = "{{ vars.maven_offline }} -f its/ruling/pom.xml dependency:resolve" }
+
+["test:ruling"]
+description = "Run the ruling tests with the plugin installed by build:plugin"
+depends = ["deps:repox-warn", "deps:ruling"]
+env = { SONARSOURCE_QA = "true" }
+run = 'mvn -B -e -V -f its/ruling/pom.xml verify -Pqa -Dsonar.runtimeVersion=LATEST_RELEASE -Dmaven.test.redirectTestOutputToFile=false'
+
+["diff:ruling"]
+description = "Show the differences between the expected and the actual ruling results"
+run = "./tools/ruling-debug-script.sh"
+
+["deps:ruling"]
+description = "Download the sources that the ruling tests analyze"
+run = "git submodule update --init its/sources/project"
