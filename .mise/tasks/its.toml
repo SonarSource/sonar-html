@@ -1,0 +1,15 @@
+["doctor:test:its"]
+extends = "doctor-check"
+vars = { check = "{{ vars.tools_ready }}; {{ vars.repox_token_set }}; {{ vars.github_token_set }}; {{ vars.plugin_installed }}", cache = "{{ vars.maven_offline }} -f its/pom.xml dependency:resolve" }
+
+["test:its"]
+description = "Run the integration tests with the plugin installed by build:plugin"
+usage = 'flag "--runtime <version>" default="LATEST_RELEASE" help="SonarQube runtime for Orchestrator, for example DEV"'
+depends = ["deps:repox-warn"]
+env = { SONARSOURCE_QA = "true" }
+run = 'mvn -B -e -V -f its/pom.xml -pl plugin,sonarlint-tests verify -Pqa "-Dsonar.runtimeVersion=$usage_runtime" -Dmaven.test.redirectTestOutputToFile=false'
+
+["deps:its"]
+description = "Download the Maven dependencies of the integration tests and the ruling tests"
+depends = ["deps:repox-warn"]
+run = "mvn -B -q -f its/pom.xml dependency:resolve"
