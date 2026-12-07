@@ -288,7 +288,7 @@ jobs:
       - name: Slack Notification
         uses: SonarSource/core-languages-tooling-public/common-actions/slack-notify@master
         with:
-          slack-channel: squad-corelang-notifs
+          slack-channel: squad-dynamic-languages-notifications
           branch-patterns: ${{ format('{0},branch-*,dogfood-*', github.event.repository.default_branch) }}
           github-token: ${{ github.token }}
           branch: ${{ github.ref_name }}
