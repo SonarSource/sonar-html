@@ -1,0 +1,23 @@
+["doctor:build:plugin"]
+extends = "doctor-check"
+vars = { check = "{{ vars.tools_ready }}", cache = "{{ vars.maven_offline }} -pl sonar-html-plugin dependency:resolve" }
+
+["build:plugin"]
+description = "Compile, test and install the plugin for the integration tests and ruling"
+depends = ["deps:repox-warn"]
+run = "mvn -B -T1C clean install"
+
+["doctor:test:plugin"]
+extends = "doctor-check"
+vars = { check = "{{ vars.tools_ready }}", cache = "{{ vars.maven_offline }} -pl sonar-html-plugin dependency:resolve" }
+
+["test:plugin"]
+description = "Run the plugin unit tests. Pass a Surefire selector such as LabelHasAssociatedControlCheckTest or LabelHasAssociatedControlCheckTest#razor to run one class or method"
+usage = 'arg "[test]" help="Surefire test selector"'
+depends = ["deps:repox-warn"]
+run = 'mvn -B -T1C -pl sonar-html-plugin ${usage_test:+"-Dtest=$usage_test"} test'
+
+["deps:plugin"]
+description = "Download the Maven dependencies of the plugin"
+depends = ["deps:repox-warn"]
+run = "mvn -B -q -pl sonar-html-plugin dependency:go-offline"
