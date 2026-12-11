@@ -195,10 +195,10 @@ jobs:
         run: ./tools/ruling-debug-script.sh
       - name: Prepare ruling artifact
         if: always() && github.event_name == 'pull_request' && steps.ruling.outcome == 'failure'
-        uses: SonarSource/core-languages-tooling-public/prepare-ruling-artifact@master
+        uses: SonarSource/core-languages-tooling-public/prepare-ruling-artifact@4cc19da2adabcdeffa6f4a6ec2b6ef48aafd3497
       - name: Update ruling and comment on PR
         if: always() && github.event_name == 'pull_request'
-        uses: SonarSource/core-languages-tooling-public/ruling-update-and-notify@master
+        uses: SonarSource/core-languages-tooling-public/ruling-update-and-notify@4cc19da2adabcdeffa6f4a6ec2b6ef48aafd3497
         with:
           ruling-failed: ${{ steps.ruling.outcome == 'failure' }}
 
