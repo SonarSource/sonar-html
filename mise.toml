@@ -19,7 +19,7 @@ repox_ready = '''(
   exit "$fail"
 )'''
 maven_offline = 'mvn -B -o -q'
-tools_ready = 'java -version >/dev/null 2>&1 || { echo "Java is missing. Run: mise install" >&2; fail=1; }; mvn -version >/dev/null 2>&1 || { echo "Maven is missing. Run: mise install" >&2; fail=1; }'
+tools_ready = 'want=$(sed -n "s/^java = \"\([0-9]*\).*/\1/p" mise.toml); have=$(java -version 2>&1 | sed -n "s/.* version \"\([0-9]*\).*/\1/p" | head -n 1); [ "$have" = "$want" ] || { echo "Java $want is required, found ${have:-no Java}. Run: mise install" >&2; fail=1; }; want=$(sed -n "s/^maven = \"\([0-9.]*\)\".*/\1/p" mise.toml); have=$(mvn -version 2>/dev/null | sed -n "s/^Apache Maven \([0-9]*\.[0-9]*\).*/\1/p"); [ "$have" = "$want" ] || { echo "Maven $want is required, found ${have:-no Maven}. Run: mise install" >&2; fail=1; }'
 repox_token_set = '[ -n "${ARTIFACTORY_ACCESS_TOKEN:-}" ] || { echo "ARTIFACTORY_ACCESS_TOKEN is not set. Orchestrator downloads SonarQube from Repox with it. Export it: export ARTIFACTORY_ACCESS_TOKEN=<token>" >&2; fail=1; }'
 github_token_set = '[ -n "${GITHUB_TOKEN:-}" ] || { echo "GITHUB_TOKEN is not set. Orchestrator needs it to download the SonarQube Enterprise distribution. Export it: export GITHUB_TOKEN=<token>" >&2; fail=1; }'
 plugin_installed = 'mvn -B -o -q -f its/pom.xml -pl plugin -Pqa dependency:copy@copy-plugin >/dev/null 2>&1 || { echo "The plugin is not in the local Maven repository, or its Maven dependencies are missing. Run: mise run build:plugin" >&2; fail=1; }'
