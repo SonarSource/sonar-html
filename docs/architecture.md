@@ -29,5 +29,4 @@ A rule test calls `TestHelper.scan()` on a file in `sonar-html-plugin/src/test/r
 
 ## Supported files
 
-- HTML: `.html`, `.htm`, `.xhtml`, `.cshtml`, `.vbhtml`, `.aspx`, `.ascx`, `.rhtml`, `.erb`, `.shtm`, `.shtml`, `.cmp`, `.twig`
-- JSP: `.jsp`, `.jspf`, `.jspx`
+[`HtmlConstants`](../sonar-html-plugin/src/main/java/org/sonar/plugins/html/api/HtmlConstants.java) defines the file extensions that the analyzer reads: the HTML and JSP extensions, and the other template extensions (for example PHP and Vue).
