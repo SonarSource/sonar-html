@@ -1,6 +1,6 @@
 ["doctor:test:ruling"]
 extends = "doctor-check"
-vars = { check = "{{ vars.tools_ready }}; git --version >/dev/null 2>&1 || { echo \"Git is missing.\" >&2; fail=1; }; {{ vars.ruling_sources_ready }}; {{ vars.repox_token_set }}; {{ vars.github_token_set }}; {{ vars.plugin_installed }}", cache = "{{ vars.maven_offline }} -f its/ruling/pom.xml dependency:resolve" }
+vars = { check = "{{ vars.tools_ready }}; git --version >/dev/null 2>&1 || { echo \"Git is missing.\" >&2; fail=1; }; {{ vars.ruling_sources_ready }}; {{ vars.repox_access }}; {{ vars.github_access }}; {{ vars.plugin_installed }}", cache = "{{ vars.maven_offline }} -f its/ruling/pom.xml dependency:resolve" }
 
 ["test:ruling"]
 description = "Run the ruling tests with the plugin installed by build:plugin"

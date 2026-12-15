@@ -1,6 +1,6 @@
 ["doctor:test:its"]
 extends = "doctor-check"
-vars = { check = "{{ vars.tools_ready }}; {{ vars.repox_token_set }}; {{ vars.github_token_set }}; {{ vars.plugin_installed }}", cache = "{{ vars.maven_offline }} -f its/pom.xml dependency:resolve" }
+vars = { check = "{{ vars.tools_ready }}; {{ vars.repox_access }}; {{ vars.github_access }}; {{ vars.plugin_installed }}", cache = "{{ vars.maven_offline }} -f its/pom.xml dependency:resolve" }
 
 ["test:its"]
 description = "Run the integration tests with the plugin installed by build:plugin"
