@@ -39,6 +39,7 @@ class MetaAllowZoomCheckTest {
             .next().atLine(13).withMessage("Meta viewport disables zoom via user-scalable=no.")
             .next().atLine(14).withMessage("Meta viewport limits zoom with maximum-scale < 2.")
             .next().atLine(15).withMessage("Meta viewport disables zoom via user-scalable=no.")
+            .next().atLine(16).withMessage("Meta viewport disables zoom via user-scalable=no.")
             .noMore();
   }
 }

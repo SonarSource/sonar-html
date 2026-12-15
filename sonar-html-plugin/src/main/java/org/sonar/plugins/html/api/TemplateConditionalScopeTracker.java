@@ -1514,7 +1514,7 @@ public final class TemplateConditionalScopeTracker {
 
   private static String unwrapDirective(String code) {
     String trimmed = code.trim();
-    if (!trimmed.startsWith("<?") || !trimmed.endsWith("?>")) {
+    if (trimmed.length() < 4 || !trimmed.startsWith("<?") || !trimmed.endsWith("?>")) {
       return trimmed;
     }
 
