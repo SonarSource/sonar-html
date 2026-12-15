@@ -37,6 +37,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 class PageLexerTest {
 
   @Test
+  void preservesColonOnlyTagNames() {
+    List<Node> nodes = new PageLexer().parse(new StringReader("<div><:><::></div>"));
+
+    assertThat(((TagNode) nodes.get(1)).getLocalName()).isEqualTo(":");
+    assertThat(((TagNode) nodes.get(2)).getLocalName()).isEqualTo("::");
+  }
+
+  @Test
   void testLexer() throws FileNotFoundException {
 
     String fileName = "src/test/resources/src/main/webapp/create-salesorder.xhtml";

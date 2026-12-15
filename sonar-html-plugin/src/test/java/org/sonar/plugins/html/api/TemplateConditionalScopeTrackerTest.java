@@ -32,6 +32,13 @@ import org.sonar.plugins.html.node.TextNode;
 class TemplateConditionalScopeTrackerTest {
 
   @Test
+  void ignores_directive_with_overlapping_delimiters() {
+    List<Node> nodes = parse("<?>\n<div></div>");
+
+    assertThat(isConditionalAtLine(nodes, "div", 2)).isFalse();
+  }
+
+  @Test
   void tracks_php_conditionals_without_leaking_on_literal_braces() {
     List<Node> nodes = parse("""
       <?php if (random_int(0, 1)) { ?>

@@ -78,7 +78,8 @@ public class MetaAllowZoomCheck extends AbstractPageCheck {
             .map(s -> s.split("=", 2))
             .collect(Collectors.toMap(
                     arr -> arr[0].trim().toLowerCase(Locale.ENGLISH),
-                    arr -> arr.length > 1 ? arr[1].trim() : ""
+                    arr -> arr.length > 1 ? arr[1].trim() : "",
+                    (previous, current) -> current
             ));
   }
 }

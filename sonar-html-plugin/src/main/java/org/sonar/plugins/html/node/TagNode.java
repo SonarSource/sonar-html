@@ -103,12 +103,7 @@ public class TagNode extends Node {
 
   public String getLocalName() {
     String[] parts = getNodeName().split(":");
-    String localPart = parts[parts.length - 1];
-    if (localPart.isEmpty()) {
-      return getNodeName();
-    } else {
-      return localPart;
-    }
+    return parts.length == 0 ? getNodeName() : parts[parts.length - 1];
   }
 
   public String getNodeName() {
