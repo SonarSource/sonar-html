@@ -26,7 +26,7 @@ jobs:
         name: Checkout source code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - &mise
-        uses: SonarSource/mise-action-wrapper@058f4c006a2dd0dc3152f37d019bae6c65093b59 # 2.2.0
+        uses: SonarSource/mise-action-wrapper@v2
         with:
           version: 2026.11.14
           persist_github_token: false
@@ -262,7 +262,7 @@ jobs:
       contents: write
     steps:
       - *checkout
-      - uses: SonarSource/mise-action-wrapper@058f4c006a2dd0dc3152f37d019bae6c65093b59 # 2.2.0
+      - uses: SonarSource/mise-action-wrapper@v2
         with:
           version: 2026.11.14
           persist_github_token: false
