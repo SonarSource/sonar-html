@@ -37,7 +37,7 @@ public class AriaUnsupportedElementsCheck extends AbstractPageCheck {
     }
     element.getAttributes().forEach(attr -> {
       var attrName = attr.getName().toLowerCase(Locale.ROOT);
-      if (AriaProperty.of(attrName) != null || attrName.equals("role")) {
+      if (!attrName.equals("aria-grabbed") && (AriaProperty.of(attrName) != null || attrName.equals("role"))) {
         createViolation(
             element,
             String.format("This element does not support ARIA roles, states and properties. Try removing the prop %s.",
