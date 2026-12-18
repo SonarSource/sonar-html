@@ -28,7 +28,7 @@
     <sonar.pluginClass>org.sonar.plugins.html.HtmlPlugin</sonar.pluginClass>
     <sonar.skipDependenciesPackaging>true</sonar.skipDependenciesPackaging>
     <sonar.sonarLintSupported>true</sonar.sonarLintSupported>
-    <scanner.engine.version>13.26.0.7246</scanner.engine.version>
+    <scanner.engine.version>13.27.0.7386</scanner.engine.version>
   </properties>
 
   <dependencies>
