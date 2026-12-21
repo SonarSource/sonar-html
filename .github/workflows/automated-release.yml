@@ -52,10 +52,7 @@ jobs:
       new-version: ${{ github.event.inputs.new-version }}
       sqc-integration: ${{ github.event.inputs.sqc-integration == 'true' }}
       sqs-integration: ${{ github.event.inputs.sqs-integration == 'true' }}
-      create-slvs-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
-      create-slvscode-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
-      create-sle-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
-      create-sli-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
+      create-slcore-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
       branch: ${{ github.event.inputs.branch }}
       pm-email: "geoffray.adde@sonarsource.com"
       slack-channel: "squad-dynamic-languages-notifications"
