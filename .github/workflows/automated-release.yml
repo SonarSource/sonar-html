@@ -52,7 +52,6 @@ jobs:
       new-version: ${{ github.event.inputs.new-version }}
       sqc-integration: ${{ github.event.inputs.sqc-integration == 'true' }}
       sqs-integration: ${{ github.event.inputs.sqs-integration == 'true' }}
-      create-slvs-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
       create-slcore-ticket: ${{ github.event.inputs.ide-tickets == 'true' }}
       branch: ${{ github.event.inputs.branch }}
       pm-email: "geoffray.adde@sonarsource.com"
